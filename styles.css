@@ -3799,6 +3799,15 @@ svg {
     gap: 16px;
   }
 
+  .timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+
+  .timeline::before {
+    display: none;
+  }
+
   .metrics li {
     padding: 20px 18px;
     gap: 11px;
