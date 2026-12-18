@@ -1407,7 +1407,7 @@
           '</h3>' +
           '<p class="post-excerpt">' + escapeHtml(post.excerpt) + '</p>' +
           '<ul class="post-tags" aria-label="태그">' + tags + '</ul>' +
-          '<a class="post-more" href="cases/' + encodeURIComponent(post.id) + '.html">시공 상세 보기 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>' +
+          '<a class="post-more" href="cases/' + encodeURIComponent(post.id) + '.html" data-post-id="' + escapeHtml(post.id) + '">시공 상세 보기 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>' +
         '</div>' +
       '</article>';
   }
@@ -1491,6 +1491,17 @@
   });
 
   els.grid.addEventListener('click', function (event) {
+    /* '시공 상세 보기' 링크: 새 탭·수식 키 클릭은 정적 페이지로 이동하고,
+       일반 클릭은 기존 모달 상세 보기로 연결합니다. (href는 크롤러·JS 꺼짐 대비 유지) */
+    var moreLink = event.target.closest('a.post-more');
+    if (moreLink) {
+      var modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button === 1;
+      if (!modified && moreLink.dataset.postId) {
+        event.preventDefault();
+        openModal(moreLink.dataset.postId, moreLink);
+      }
+      return;
+    }
     var trigger = event.target.closest('.post-open');
     if (!trigger) return;
     openModal(trigger.dataset.postId, trigger);
