@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rhdwhsodehd-png55.github.io/daehanhvac/sitemap.xml

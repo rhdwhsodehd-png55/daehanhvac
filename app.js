@@ -2253,3 +2253,27 @@
   syncFilterCounts();
   renderPosts();
 })();
+
+/* ==========================================================================
+   스크롤 등장 애니메이션 (IntersectionObserver · prefers-reduced-motion 존중)
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var items = document.querySelectorAll('[data-reveal]');
+  if (!items.length) return;
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.documentElement.classList.add('js-reveal');
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-revealed');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+
+  Array.prototype.forEach.call(items, function (el) { observer.observe(el); });
+})();
