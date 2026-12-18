@@ -815,6 +815,20 @@ svg {
   color: #F2F7FD;
 }
 
+.cert-name {
+  min-width: 0;
+}
+
+.cert-date {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #9DC1ED;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .cert-icon {
   width: 28px;
   height: 28px;
@@ -839,6 +853,175 @@ svg {
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   position: relative;
   z-index: 1;
+}
+
+/* 직접 시공 · 국가기술자격 증빙 카드 */
+.trust-proof {
+  margin-top: 34px;
+  padding: 28px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+}
+
+.trust-proof-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 20px;
+}
+
+.trust-proof-title {
+  font-size: 1.16rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--navy-900);
+}
+
+.trust-proof-sub {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.trust-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.trust-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trust-card:hover {
+  transform: translateY(-3px);
+  border-color: #B9D4F5;
+  box-shadow: var(--shadow-card);
+}
+
+.trust-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  cursor: zoom-in;
+  border-bottom: 1px solid var(--border);
+}
+
+.trust-media-banner {
+  background: #00448F;
+}
+
+.trust-media-cert {
+  background: #EEF3F9;
+}
+
+.trust-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.trust-media:hover img {
+  transform: scale(1.03);
+}
+
+.trust-media:focus-visible {
+  outline: 3px solid rgba(43, 125, 233, 0.6);
+  outline-offset: -3px;
+}
+
+.trust-zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(9, 21, 39, 0.78);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.trust-zoom .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.trust-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px 22px;
+}
+
+.trust-tag {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--blue-50);
+  border: 1px solid #D6E6FA;
+  color: var(--blue-700);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.trust-card-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--navy-900);
+  line-height: 1.42;
+}
+
+.trust-card-desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.trust-cert-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.trust-cert-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.trust-cert-list time {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -2905,6 +3088,21 @@ svg {
   .inquiry-result {
     padding: 22px 18px;
     border-radius: 18px;
+  }
+
+  .trust-proof {
+    margin-top: 24px;
+    padding: 18px;
+    border-radius: var(--radius-lg);
+  }
+
+  .trust-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .trust-card-body {
+    padding: 18px 18px 20px;
   }
 
   .field-row {

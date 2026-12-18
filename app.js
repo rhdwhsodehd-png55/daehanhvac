@@ -431,6 +431,22 @@
   }
 
   /* ------------------------------------------------------------------------
+     회사소개 · 직접 시공·국가기술자격 증빙 사진 (라이트박스 전용)
+     ------------------------------------------------------------------------ */
+  var TRUST_PHOTOS = [
+    {
+      src: './images/direct-banner.jpg',
+      alt: "대한공조냉동은 설치·시공·견적까지 '직접'합니다. 중간없이, 말단 시공업체도 없이 처음부터 끝까지 책임시공합니다.",
+      caption: '대한공조냉동 직접 시공 안내 — 설치·시공·견적까지 ‘직접’ 책임시공'
+    },
+    {
+      src: './images/cert-hrdk.jpg',
+      alt: '한국산업인력공단 국가기술자격 취득사항 확인서 — 성명 조송현, 공조냉동기계산업기사 2016.07.15, 가스기능사 2016.06.24, 공조냉동기계기능사 2015.12.11 (생년월일·주소 비공개 처리)',
+      caption: '국가기술자격 취득사항 확인서 — 공조냉동기계산업기사(2016.07.15) · 가스기능사(2016.06.24) · 공조냉동기계기능사(2015.12.11)'
+    }
+  ];
+
+  /* ------------------------------------------------------------------------
      현장 사진 갤러리 (사진이 있는 시공 사례 전용)
      ------------------------------------------------------------------------ */
   function hasPhotos(post) {
@@ -564,6 +580,8 @@
     lastFocus: null,
     photoIndex: 0,
     lightboxOpen: false,
+    lightboxTrust: false,
+    trustIndex: 0,
     lightboxFocus: null
   };
 
@@ -834,7 +852,20 @@
     if (next) next.disabled = i === post.photos.length - 1;
   }
 
+  function activeGalleryPhotos() {
+    if (state.lightboxTrust) return TRUST_PHOTOS;
+    var post = state.visible[state.modalIndex];
+    return hasPhotos(post) ? post.photos : null;
+  }
+
   function stepGallery(delta) {
+    if (state.lightboxTrust) {
+      var tNext = state.trustIndex + delta;
+      if (tNext < 0 || tNext >= TRUST_PHOTOS.length) return;
+      state.trustIndex = tNext;
+      if (state.lightboxOpen) renderLightbox();
+      return;
+    }
     var post = state.visible[state.modalIndex];
     if (!hasPhotos(post)) return;
     var next = state.photoIndex + delta;
@@ -845,23 +876,40 @@
   }
 
   function renderLightbox() {
-    var post = state.visible[state.modalIndex];
-    if (!hasPhotos(post)) return;
-    var i = clampPhotoIndex(post, state.photoIndex);
-    state.photoIndex = i;
-    var photo = post.photos[i];
+    var photos = activeGalleryPhotos();
+    if (!photos || !photos.length) return;
+    var i = state.lightboxTrust ? state.trustIndex : state.photoIndex;
+    if (i < 0) i = 0;
+    if (i > photos.length - 1) i = photos.length - 1;
+    if (state.lightboxTrust) state.trustIndex = i; else state.photoIndex = i;
+    var photo = photos[i];
 
     els.lightboxImg.src = photo.src;
     els.lightboxImg.alt = photo.alt;
-    els.lightboxCaption.textContent = photo.alt;
-    els.lightboxCounter.textContent = (i + 1) + ' / ' + post.photos.length;
+    els.lightboxCaption.textContent = photo.caption || photo.alt;
+    els.lightboxCounter.textContent = (i + 1) + ' / ' + photos.length;
     els.lightboxPrev.disabled = i === 0;
-    els.lightboxNext.disabled = i === post.photos.length - 1;
+    els.lightboxNext.disabled = i === photos.length - 1;
   }
 
   function openLightbox(trigger) {
     var post = state.visible[state.modalIndex];
     if (!hasPhotos(post)) return;
+    state.lightboxTrust = false;
+    state.lightboxFocus = trigger || document.activeElement;
+    renderLightbox();
+    els.lightbox.hidden = false;
+    void els.lightbox.offsetWidth;
+    els.lightbox.classList.add('is-open');
+    state.lightboxOpen = true;
+    document.body.classList.add('modal-open');
+    els.lightboxClose.focus({ preventScroll: true });
+  }
+
+  function openTrustLightbox(index, trigger) {
+    if (!TRUST_PHOTOS[index]) return;
+    state.lightboxTrust = true;
+    state.trustIndex = index;
     state.lightboxFocus = trigger || document.activeElement;
     renderLightbox();
     els.lightbox.hidden = false;
@@ -875,13 +923,17 @@
   function closeLightbox(silent) {
     if (!state.lightboxOpen) return;
     state.lightboxOpen = false;
+    var wasTrust = state.lightboxTrust;
+    state.lightboxTrust = false;
     els.lightbox.classList.remove('is-open');
     els.lightbox.hidden = true;
     var target = state.lightboxFocus;
     state.lightboxFocus = null;
     if (!silent) {
       if (els.modal.hidden) document.body.classList.remove('modal-open');
-      if (target && typeof target.focus === 'function' && !els.modal.hidden) {
+      if (wasTrust) {
+        if (target && typeof target.focus === 'function') target.focus({ preventScroll: true });
+      } else if (target && typeof target.focus === 'function' && !els.modal.hidden) {
         target.focus({ preventScroll: true });
       } else if (!els.modal.hidden) {
         els.modalClose.focus({ preventScroll: true });
@@ -1099,6 +1151,53 @@
     el.addEventListener('click', function () {
       openModal(el.dataset.galleryPost, el, Number(el.dataset.galleryIndex || 0));
     });
+  });
+
+  /* 회사소개 직접 시공·자격 증빙 카드 클릭 → 라이트박스로 크게 보기 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-trust-index]'), function (el) {
+    el.addEventListener('click', function () {
+      openTrustLightbox(Number(el.dataset.trustIndex), el);
+    });
+  });
+
+  /* 모달 밖(회사소개 섹션)에서 연 라이트박스의 키보드 조작 */
+  document.addEventListener('keydown', function (event) {
+    if (!state.lightboxOpen || !state.lightboxTrust) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeLightbox(false);
+      return;
+    }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      stepGallery(-1);
+      return;
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      stepGallery(1);
+      return;
+    }
+    if (event.key === 'Tab') {
+      var lbFocusables = Array.prototype.slice.call(
+        els.lightbox.querySelectorAll('button:not(:disabled)')
+      ).filter(function (el) { return el.offsetParent !== null; });
+      if (!lbFocusables.length) return;
+      var lbFirst = lbFocusables[0];
+      var lbLast = lbFocusables[lbFocusables.length - 1];
+      if (!els.lightbox.contains(document.activeElement)) {
+        event.preventDefault();
+        lbFirst.focus();
+        return;
+      }
+      if (event.shiftKey && document.activeElement === lbFirst) {
+        event.preventDefault();
+        lbLast.focus();
+      } else if (!event.shiftKey && document.activeElement === lbLast) {
+        event.preventDefault();
+        lbFirst.focus();
+      }
+    }
   });
 
   els.modalClose.addEventListener('click', closeModal);
