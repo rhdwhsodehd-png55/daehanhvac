@@ -23,6 +23,60 @@
      ------------------------------------------------------------------------ */
   var POSTS = [
     {
+      id: 'case-cha-univ-heater',
+      thumb: 'hvac',
+      category: 'hvac',
+      date: '2026.12.18',
+      location: '포천 · 차의과학대학교 강의실',
+      model: '스탠드형 온풍기',
+      title: '[냉난방·온풍기] 포천 차의과학대학교 강의실 스탠드형 온풍기 설치 및 배관 시공',
+      excerpt: '포천 차의과학대학교 계단식 강의실에 스탠드형 온풍기를 설치하고, 타공 흡음벽면을 따라 배관·드레인을 깔끔하게 고정한 뒤 복도 오픈 천장 상부와 사물함 옆 벽면 관통부까지 외부로 연결 마감한 시공 사례입니다.',
+      photos: [
+        { src: './images/cha-heater-01.jpg', alt: '강의실 코너에 설치된 스탠드형 온풍기와 타공 흡음벽면을 따라 배관이 고정된 모습' },
+        { src: './images/cha-heater-02.jpg', alt: '타공 흡음벽면 앞에 세워진 스탠드형 온풍기 정면과 상부 배관 연결부' },
+        { src: './images/cha-heater-03.jpg', alt: '계단식 책상이 놓인 강의실 전체 전경과 벽면을 따라 깔끔하게 고정된 배관' },
+        { src: './images/cha-heater-04.jpg', alt: '복도 오픈 천장 메쉬 상단을 지나는 배관 경로' },
+        { src: './images/cha-heater-05.jpg', alt: '천장 상부 배관과 고정 마감 상태' },
+        { src: './images/cha-heater-06.jpg', alt: '복도 사물함 옆으로 내려오는 수직 배관과 벽면 관통 마감' }
+      ],
+      tags: ['냉난방기', '스탠드형 온풍기', '온풍기 설치', '차의과학대학교', '포천'],
+      highlights: ['포천 차의과학대학교 강의실', '스탠드형 온풍기 설치', '타공 흡음벽면 배관·드레인 고정', '복도 천장·사물함 옆 관통 마감'],
+      overview: '포천 차의과학대학교 계단식 강의실에 스탠드형 온풍기를 설치한 현장입니다. 타공 흡음벽면을 따라 배관과 드레인을 깔끔하게 고정하고, 복도 오픈 천장 상부와 사물함 옆 벽면 관통부를 거쳐 외부로 연결 마감했습니다.',
+      sections: [
+        {
+          title: '현장 진단',
+          paragraphs: [
+            '포천 차의과학대학교의 계단식 강의실은 타공 흡음판으로 마감된 벽면과 높은 천장을 갖춘 공간이었습니다.',
+            '스탠드형 온풍기를 강의실 안에 설치하더라도, 배관과 드레인은 강의실 밖 복도를 지나 외부까지 이어지는 경로를 함께 정리해야 했습니다.',
+            '타공 흡음벽면과 계단식 좌석, 복도 사물함과 통행 동선을 해치지 않도록 배관 경로와 고정 위치를 먼저 확인했습니다.'
+          ]
+        },
+        {
+          title: '시공 과정',
+          type: 'steps',
+          items: [
+            '설치 위치 확인 — 계단식 강의실 구조와 타공 흡음벽면 상태를 확인하고, 스탠드형 온풍기를 세울 코너 위치를 정했습니다.',
+            '스탠드형 온풍기 설치 — 강의실 코너에 스탠드형 온풍기를 설치하고 상부 배관을 연결했습니다.',
+            '벽면 배관·드레인 고정 — 타공 흡음벽면을 따라 배관과 드레인을 정리하고, 흔들리지 않도록 깔끔하게 고정했습니다.',
+            '복도 오픈 천장 배관 시공 — 복도 오픈 천장 메쉬 상부로 배관 경로를 이어 보기 좋게 고정 마감했습니다.',
+            '벽면 관통 및 외부 연결 — 복도 사물함 옆으로 수직 배관을 내리고 벽면 관통부를 마감해 외부로 연결했습니다.'
+          ]
+        }
+      ],
+      equipment: [
+        { name: '스탠드형 온풍기', note: '강의실 코너 설치' },
+        { name: '배관 · 드레인', note: '타공 흡음벽면을 따라 고정' },
+        { name: '고정·마감 자재', note: '복도 오픈 천장 및 벽면 관통부 마감' }
+      ],
+      points: [
+        '타공 흡음벽면을 따라 배관과 드레인을 정리해 강의실 벽면이 깔끔하게 유지됩니다.',
+        '복도 오픈 천장 상부와 사물함 옆 벽면 관통부까지 배관 경로를 이어 외부로 연결 마감했습니다.',
+        '계단식 좌석과 복도 동선을 해치지 않는 위치에 장비와 배관을 배치했습니다.'
+      ],
+      closing: '학교 강의실·강당처럼 층고가 높고 벽면 마감이 중요한 공간의 온풍기·냉난방기 설치도 현장 구조를 먼저 확인한 뒤 배관 경로까지 정리해 시공합니다. 설치를 검토 중인 공간의 용도와 구조를 알려주시면 적합한 장비와 시공 방법을 안내해 드립니다.',
+      searchText: '차의과학대학교 차의과대 포천 강의실 계단식 강의실 스탠드형 온풍기 난방 온풍기 배관 드레인 타공 흡음벽면 흡음판 복도 오픈 천장 메쉬 사물함 벽면 관통 외부 연결'
+    },
+    {
       id: 'case-univ-ned066p',
       thumb: 'dehumidifier',
       category: 'dehumidifier',
@@ -377,6 +431,45 @@
   }
 
   /* ------------------------------------------------------------------------
+     현장 사진 갤러리 (사진이 있는 시공 사례 전용)
+     ------------------------------------------------------------------------ */
+  function hasPhotos(post) {
+    return !!(post && post.photos && post.photos.length);
+  }
+
+  function galleryTemplate(post) {
+    var photos = post.photos;
+    var first = photos[0];
+    var thumbs = photos.map(function (photo, i) {
+      var active = i === 0;
+      return '' +
+        '<button type="button" class="gallery-thumb' + (active ? ' is-active' : '') + '" data-gallery-thumb="' + i + '"' +
+          ' aria-label="' + (i + 1) + '번 사진 보기: ' + escapeHtml(photo.alt) + '"' +
+          (active ? ' aria-current="true"' : '') + '>' +
+          '<img src="' + escapeHtml(photo.src) + '" alt="" loading="lazy" decoding="async">' +
+        '</button>';
+    }).join('');
+
+    return '' +
+      '<div class="gallery" aria-label="현장 사진 갤러리">' +
+        '<div class="gallery-stage">' +
+          '<button type="button" class="gallery-open" data-gallery-zoom aria-label="현재 사진 크게 보기">' +
+            '<img class="gallery-main" data-gallery-main src="' + escapeHtml(first.src) + '" alt="' + escapeHtml(first.alt) + '" decoding="async">' +
+            '<span class="gallery-zoom-hint" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg>크게 보기</span>' +
+          '</button>' +
+          '<button type="button" class="gallery-nav gallery-prev" data-gallery-prev aria-label="이전 사진">' +
+            '<svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>' +
+          '</button>' +
+          '<button type="button" class="gallery-nav gallery-next" data-gallery-next aria-label="다음 사진">' +
+            '<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>' +
+          '</button>' +
+          '<span class="gallery-counter" data-gallery-counter aria-live="polite">1 / ' + photos.length + '</span>' +
+        '</div>' +
+        '<div class="gallery-thumbs" role="group" aria-label="현장 사진 목록">' + thumbs + '</div>' +
+      '</div>';
+  }
+
+  /* ------------------------------------------------------------------------
      유틸리티
      ------------------------------------------------------------------------ */
   function escapeHtml(value) {
@@ -443,6 +536,14 @@
     modalNext: document.getElementById('modal-next'),
     modalCount: document.getElementById('modal-count'),
 
+    lightbox: document.getElementById('photo-lightbox'),
+    lightboxImg: document.getElementById('lightbox-img'),
+    lightboxCaption: document.getElementById('lightbox-caption'),
+    lightboxCounter: document.getElementById('lightbox-counter'),
+    lightboxClose: document.getElementById('lightbox-close'),
+    lightboxPrev: document.getElementById('lightbox-prev'),
+    lightboxNext: document.getElementById('lightbox-next'),
+
     form: document.getElementById('inquiry-form'),
     result: document.getElementById('inquiry-result'),
     region: document.getElementById('f-region'),
@@ -460,8 +561,23 @@
     query: '',
     visible: [],
     modalIndex: -1,
-    lastFocus: null
+    lastFocus: null,
+    photoIndex: 0,
+    lightboxOpen: false,
+    lightboxFocus: null
   };
+
+  /* 탭별 카운트를 POSTS 데이터와 항상 일치시킵니다. */
+  function syncFilterCounts() {
+    els.tabs.forEach(function (tab) {
+      var filter = tab.dataset.filter;
+      var count = filter === 'all'
+        ? POSTS.length
+        : POSTS.filter(function (post) { return post.category === filter; }).length;
+      var badge = tab.querySelector('.count');
+      if (badge) badge.textContent = String(count);
+    });
+  }
 
   function matches(post) {
     if (state.filter !== 'all' && post.category !== state.filter) return false;
@@ -478,10 +594,17 @@
       return '<li>' + escapeHtml(tag) + '</li>';
     }).join('');
 
+    var thumbInner = hasPhotos(post)
+      ? '<img class="post-thumb-img" src="' + escapeHtml(post.photos[0].src) + '" alt="' + escapeHtml(post.photos[0].alt) + '" loading="lazy" decoding="async">' +
+        (post.photos.length > 1
+          ? '<span class="post-photo-count" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg>' + post.photos.length + '장</span>'
+          : '')
+      : getThumb(post, 'card-' + post.id);
+
     return '' +
       '<article class="post-card" data-category="' + escapeHtml(post.category) + '">' +
-        '<div class="post-thumb">' +
-          getThumb(post, 'card-' + post.id) +
+        '<div class="post-thumb' + (hasPhotos(post) ? ' has-photo' : '') + '">' +
+          thumbInner +
           '<span class="post-chip">' + escapeHtml(CATEGORY_LABELS[post.category]) + '</span>' +
         '</div>' +
         '<div class="post-body">' +
@@ -586,9 +709,12 @@
   /* ------------------------------------------------------------------------
      시공 사례 상세 모달
      ------------------------------------------------------------------------ */
-  function renderModal(index) {
+  function renderModal(index, photoIndex) {
     var post = state.visible[index];
     if (!post) return;
+
+    closeLightbox(true);
+    state.photoIndex = hasPhotos(post) ? clampPhotoIndex(post, photoIndex || 0) : 0;
 
     var sectionsHtml = post.sections.map(function (section) {
       var body = '';
@@ -625,8 +751,12 @@
       return '<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>' + escapeHtml(point) + '</span></li>';
     }).join('');
 
+    var bannerHtml = hasPhotos(post)
+      ? galleryTemplate(post)
+      : getThumb(post, 'modal-' + post.id);
+
     els.modalBody.innerHTML = '' +
-      '<div class="modal-banner">' + getThumb(post, 'modal-' + post.id) + '</div>' +
+      '<div class="modal-banner' + (hasPhotos(post) ? ' has-gallery' : '') + '">' + bannerHtml + '</div>' +
       '<div class="modal-content">' +
         '<h2 class="modal-title" id="modal-title">' + escapeHtml(post.title) + '</h2>' +
         '<ul class="modal-meta">' + metaHtml + '</ul>' +
@@ -659,10 +789,148 @@
     els.modalNext.setAttribute('aria-label', nextPost ? '다음 글: ' + nextPost.title : '다음 글이 없습니다');
 
     els.modalBody.scrollTop = 0;
+
+    if (hasPhotos(post)) updateGallery(post);
+  }
+
+  /* ------------------------------------------------------------------------
+     모달 내 현장 사진 갤러리 · 전체 화면 확대 보기(라이트박스)
+     ------------------------------------------------------------------------ */
+  function clampPhotoIndex(post, index) {
+    var max = post.photos.length - 1;
+    if (index < 0) return 0;
+    if (index > max) return max;
+    return index;
+  }
+
+  function updateGallery(post) {
+    var gallery = els.modalBody.querySelector('.gallery');
+    if (!gallery || !hasPhotos(post)) return;
+    var i = clampPhotoIndex(post, state.photoIndex);
+    state.photoIndex = i;
+    var photo = post.photos[i];
+
+    var main = gallery.querySelector('[data-gallery-main]');
+    if (main) {
+      main.src = photo.src;
+      main.alt = photo.alt;
+    }
+    var zoomBtn = gallery.querySelector('[data-gallery-zoom]');
+    if (zoomBtn) zoomBtn.setAttribute('aria-label', '현재 사진 크게 보기: ' + photo.alt);
+    var counter = gallery.querySelector('[data-gallery-counter]');
+    if (counter) counter.textContent = (i + 1) + ' / ' + post.photos.length;
+
+    var thumbs = gallery.querySelectorAll('[data-gallery-thumb]');
+    Array.prototype.forEach.call(thumbs, function (btn) {
+      var active = Number(btn.dataset.galleryThumb) === i;
+      btn.classList.toggle('is-active', active);
+      if (active) btn.setAttribute('aria-current', 'true');
+      else btn.removeAttribute('aria-current');
+    });
+
+    var prev = gallery.querySelector('[data-gallery-prev]');
+    var next = gallery.querySelector('[data-gallery-next]');
+    if (prev) prev.disabled = i === 0;
+    if (next) next.disabled = i === post.photos.length - 1;
+  }
+
+  function stepGallery(delta) {
+    var post = state.visible[state.modalIndex];
+    if (!hasPhotos(post)) return;
+    var next = state.photoIndex + delta;
+    if (next < 0 || next >= post.photos.length) return;
+    state.photoIndex = next;
+    updateGallery(post);
+    if (state.lightboxOpen) renderLightbox();
+  }
+
+  function renderLightbox() {
+    var post = state.visible[state.modalIndex];
+    if (!hasPhotos(post)) return;
+    var i = clampPhotoIndex(post, state.photoIndex);
+    state.photoIndex = i;
+    var photo = post.photos[i];
+
+    els.lightboxImg.src = photo.src;
+    els.lightboxImg.alt = photo.alt;
+    els.lightboxCaption.textContent = photo.alt;
+    els.lightboxCounter.textContent = (i + 1) + ' / ' + post.photos.length;
+    els.lightboxPrev.disabled = i === 0;
+    els.lightboxNext.disabled = i === post.photos.length - 1;
+  }
+
+  function openLightbox(trigger) {
+    var post = state.visible[state.modalIndex];
+    if (!hasPhotos(post)) return;
+    state.lightboxFocus = trigger || document.activeElement;
+    renderLightbox();
+    els.lightbox.hidden = false;
+    void els.lightbox.offsetWidth;
+    els.lightbox.classList.add('is-open');
+    state.lightboxOpen = true;
+    document.body.classList.add('modal-open');
+    els.lightboxClose.focus({ preventScroll: true });
+  }
+
+  function closeLightbox(silent) {
+    if (!state.lightboxOpen) return;
+    state.lightboxOpen = false;
+    els.lightbox.classList.remove('is-open');
+    els.lightbox.hidden = true;
+    var target = state.lightboxFocus;
+    state.lightboxFocus = null;
+    if (!silent) {
+      if (els.modal.hidden) document.body.classList.remove('modal-open');
+      if (target && typeof target.focus === 'function' && !els.modal.hidden) {
+        target.focus({ preventScroll: true });
+      } else if (!els.modal.hidden) {
+        els.modalClose.focus({ preventScroll: true });
+      }
+    }
   }
 
   function onModalKeydown(event) {
     if (els.modal.hidden) return;
+
+    /* 사진 확대 보기(라이트박스)가 열려 있으면 라이트박스 키 조작을 먼저 처리 */
+    if (state.lightboxOpen) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeLightbox(false);
+        return;
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        stepGallery(-1);
+        return;
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        stepGallery(1);
+        return;
+      }
+      if (event.key === 'Tab') {
+        var lbFocusables = Array.prototype.slice.call(
+          els.lightbox.querySelectorAll('button:not(:disabled)')
+        ).filter(function (el) { return el.offsetParent !== null; });
+        if (!lbFocusables.length) return;
+        var lbFirst = lbFocusables[0];
+        var lbLast = lbFocusables[lbFocusables.length - 1];
+        if (!els.lightbox.contains(document.activeElement)) {
+          event.preventDefault();
+          lbFirst.focus();
+          return;
+        }
+        if (event.shiftKey && document.activeElement === lbFirst) {
+          event.preventDefault();
+          lbLast.focus();
+        } else if (!event.shiftKey && document.activeElement === lbLast) {
+          event.preventDefault();
+          lbFirst.focus();
+        }
+      }
+      return;
+    }
 
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -704,13 +972,21 @@
     }
   }
 
-  function openModal(id, trigger) {
+  function openModal(id, trigger, photoIndex) {
     var index = state.visible.findIndex(function (post) { return post.id === id; });
-    if (index < 0) return;
+    if (index < 0) {
+      /* 현재 필터·검색에 가려져 있으면 전체 목록으로 되돌린 뒤 엽니다. */
+      els.search.value = '';
+      state.query = '';
+      els.searchClear.hidden = true;
+      setFilter('all', false);
+      index = state.visible.findIndex(function (post) { return post.id === id; });
+      if (index < 0) return;
+    }
 
     state.lastFocus = trigger || document.activeElement;
     state.modalIndex = index;
-    renderModal(index);
+    renderModal(index, photoIndex);
 
     els.modal.hidden = false;
     document.body.classList.add('modal-open');
@@ -725,6 +1001,7 @@
   function closeModal() {
     if (els.modal.hidden) return;
 
+    closeLightbox(true);
     els.modal.classList.remove('is-open');
     document.body.classList.remove('modal-open');
     document.removeEventListener('keydown', onModalKeydown);
@@ -747,6 +1024,82 @@
     state.modalIndex = next;
     renderModal(next);
   }
+
+  els.modalBody.addEventListener('click', function (event) {
+    var post = state.visible[state.modalIndex];
+    if (!hasPhotos(post)) return;
+
+    if (event.target.closest('[data-gallery-prev]')) {
+      stepGallery(-1);
+      return;
+    }
+    if (event.target.closest('[data-gallery-next]')) {
+      stepGallery(1);
+      return;
+    }
+    var thumb = event.target.closest('[data-gallery-thumb]');
+    if (thumb) {
+      state.photoIndex = clampPhotoIndex(post, Number(thumb.dataset.galleryThumb));
+      updateGallery(post);
+      return;
+    }
+    if (event.target.closest('[data-gallery-zoom]')) {
+      openLightbox(event.target.closest('[data-gallery-zoom]'));
+    }
+  });
+
+  /* 갤러리 스와이프(모바일 좌우 넘기기) */
+  function bindSwipe(el, onSwipe) {
+    var startX = 0;
+    var startY = 0;
+    var tracking = false;
+    el.addEventListener('touchstart', function (event) {
+      if (event.touches.length !== 1) return;
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    el.addEventListener('touchend', function (event) {
+      if (!tracking) return;
+      tracking = false;
+      var touch = event.changedTouches[0];
+      var dx = touch.clientX - startX;
+      var dy = touch.clientY - startY;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        onSwipe(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  }
+  bindSwipe(els.lightbox, function (delta) { stepGallery(delta); });
+  var swipeStart = null;
+  els.modalBody.addEventListener('touchstart', function (event) {
+    if (event.touches.length === 1 && event.target.closest('.gallery-stage')) {
+      swipeStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+    }
+  }, { passive: true });
+  els.modalBody.addEventListener('touchend', function (event) {
+    if (!swipeStart) return;
+    var touch = event.changedTouches[0];
+    var dx = touch.clientX - swipeStart.x;
+    var dy = touch.clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) stepGallery(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  els.lightboxClose.addEventListener('click', function () { closeLightbox(false); });
+  els.lightboxPrev.addEventListener('click', function () { stepGallery(-1); });
+  els.lightboxNext.addEventListener('click', function () { stepGallery(1); });
+  els.lightbox.addEventListener('click', function (event) {
+    var target = event.target;
+    if (target.hasAttribute && target.hasAttribute('data-lightbox-close')) closeLightbox(false);
+  });
+
+  /* 홈페이지 대표 현장 포토(쇼케이스) 클릭 → 해당 사례 모달을 해당 사진부터 열기 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-gallery-post]'), function (el) {
+    el.addEventListener('click', function () {
+      openModal(el.dataset.galleryPost, el, Number(el.dataset.galleryIndex || 0));
+    });
+  });
 
   els.modalClose.addEventListener('click', closeModal);
   els.modalPrev.addEventListener('click', function () { stepModal(-1); });
@@ -1026,5 +1379,6 @@
   /* ------------------------------------------------------------------------
      초기 렌더링
      ------------------------------------------------------------------------ */
+  syncFilterCounts();
   renderPosts();
 })();
