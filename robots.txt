@@ -1,4 +1,40 @@
+# 대한공조냉동 홈페이지 robots.txt (작성 기준: 2026-12-18)
+# 검색엔진 및 AI 검색·학습 크롤러의 공개 페이지 접근을 허용합니다.
+
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 Sitemap: https://rhdwhsodehd-png55.github.io/daehanhvac/sitemap.xml

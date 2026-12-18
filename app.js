@@ -1407,7 +1407,7 @@
           '</h3>' +
           '<p class="post-excerpt">' + escapeHtml(post.excerpt) + '</p>' +
           '<ul class="post-tags" aria-label="태그">' + tags + '</ul>' +
-          '<span class="post-more" aria-hidden="true">시공 상세 보기 <svg class="icon"><use href="#i-arrow-right"/></svg></span>' +
+          '<a class="post-more" href="cases/' + encodeURIComponent(post.id) + '.html">시공 상세 보기 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>' +
         '</div>' +
       '</article>';
   }
