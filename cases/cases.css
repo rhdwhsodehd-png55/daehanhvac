@@ -471,6 +471,15 @@
   margin-top: 22px;
 }
 
+.case-faq.faq-list {
+  max-width: none;
+  margin-top: 16px;
+}
+
+.case-faq .faq-question {
+  font-size: 0.93rem;
+}
+
 @media (max-width: 760px) {
   .case-article {
     padding-bottom: 46px;
