@@ -2724,3 +2724,71 @@
 
   Array.prototype.forEach.call(items, function (el) { observer.observe(el); });
 })();
+
+/* ==========================================================================
+   나우이엘 취급 제품 & 규격: 카테고리 탭 필터
+   - 전체 / 산업용 제습기 / 천장매립형 제습기 / 이동식에어컨 / 딜컨 / 전기온풍기 / 공기청정기
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.product-tab'));
+  var grid = document.getElementById('product-grid');
+  var info = document.getElementById('product-result-info');
+  if (!tabs.length || !grid) return;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.product-card'));
+
+  var INFO_HTML = {
+    all: '전체 <strong>' + cards.length + '</strong>개 모델 · 카테고리별로 골라 보기 (대표 외형 사진 37종)',
+    dehumidifier: '산업용 제습기 <strong>66</strong>개 모델 — 소형·중형·중대형·대형·벽걸이형·덕트형·공공기관 전용',
+    ceiling: '천장매립형 제습기 <strong>6</strong>개 모델 — 천장에 매립해 바닥 면적을 쓰지 않는 자연배수·펌프형',
+    mobileac: '이동식에어컨 <strong>11</strong>개 모델 — 1구·2구·3구 토출형 및 공공기관 전용',
+    dealcon: '딜컨(일체형 에어컨) <strong>4</strong>개 모델 — 덕트 연결형 대용량 일체형 에어컨',
+    heater: '전기온풍기 <strong>23</strong>개 모델 — 이동형·슬림형·중대형 및 공공기관 전용',
+    purifier: '공기청정기 <strong>4</strong>개 모델 — 스탠드형 3종·벽걸이형 1종'
+  };
+
+  var DEFAULT_INFO = info ? info.innerHTML : '';
+
+  function applyProductFilter(cat) {
+    var matched = 0;
+    cards.forEach(function (card) {
+      var show = cat === 'all' || card.getAttribute('data-product-cat') === cat;
+      card.hidden = !show;
+      if (show) matched += 1;
+    });
+
+    tabs.forEach(function (tab) {
+      var active = tab.getAttribute('data-product-filter') === cat;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.setAttribute('tabindex', active ? '0' : '-1');
+      if (active) grid.setAttribute('aria-labelledby', tab.id);
+    });
+
+    if (info) info.innerHTML = INFO_HTML[cat] || DEFAULT_INFO;
+    grid.setAttribute('data-active-category', cat);
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () {
+      applyProductFilter(tab.getAttribute('data-product-filter'));
+    });
+
+    tab.addEventListener('keydown', function (event) {
+      var next = -1;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      if (next < 0) return;
+      event.preventDefault();
+      tabs[next].focus();
+      applyProductFilter(tabs[next].getAttribute('data-product-filter'));
+    });
+  });
+
+  var initial = tabs.filter(function (tab) { return tab.classList.contains('is-active'); })[0];
+  if (initial) applyProductFilter(initial.getAttribute('data-product-filter'));
+})();
