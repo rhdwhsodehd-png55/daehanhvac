@@ -2874,3 +2874,70 @@
   var initial = tabs.filter(function (tab) { return tab.classList.contains('is-active'); })[0];
   if (initial) applyProductFilter(initial.getAttribute('data-product-filter'));
 })();
+
+/* ==========================================================================
+   히어로 종합 홍보 쇼츠(9:16): 자동 재생(음소거) · 소리 켜기/끄기 · 재생/일시정지
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var wrap = document.getElementById('hero-shorts');
+  var video = document.getElementById('hero-shorts-video');
+  if (!wrap || !video) return;
+
+  var soundBtn = document.getElementById('hero-shorts-sound');
+  var soundText = soundBtn ? soundBtn.querySelector('.hero-shorts-sound-text') : null;
+  var playBtn = document.getElementById('hero-shorts-play');
+
+  function syncSound() {
+    if (!soundBtn) return;
+    var muted = video.muted || video.volume === 0;
+    soundBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+    soundBtn.setAttribute('aria-label', muted ? '홍보 영상 소리 켜기' : '홍보 영상 소리 끄기');
+    soundBtn.classList.toggle('is-on', !muted);
+    if (soundText) soundText.textContent = muted ? '소리 켜기' : '소리 끄기';
+  }
+
+  function syncPlay() {
+    wrap.classList.toggle('is-paused', video.paused);
+    if (playBtn) playBtn.setAttribute('aria-label', video.paused ? '홍보 영상 재생' : '홍보 영상 일시정지');
+  }
+
+  function start() {
+    var result = video.play();
+    if (result && typeof result.then === 'function') {
+      result.then(syncPlay).catch(function () { syncPlay(); });
+    } else {
+      syncPlay();
+    }
+  }
+
+  if (soundBtn) {
+    soundBtn.addEventListener('click', function () {
+      if (video.muted || video.volume === 0) {
+        video.muted = false;
+        if (video.volume === 0) video.volume = 1;
+        start();
+      } else {
+        video.muted = true;
+      }
+      syncSound();
+    });
+  }
+
+  if (playBtn) {
+    playBtn.addEventListener('click', function () {
+      if (video.paused) start();
+      else video.pause();
+    });
+  }
+
+  video.addEventListener('volumechange', syncSound);
+  video.addEventListener('play', syncPlay);
+  video.addEventListener('pause', syncPlay);
+  video.addEventListener('loadedmetadata', syncPlay);
+
+  syncSound();
+  syncPlay();
+  start();
+})();

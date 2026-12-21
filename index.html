@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-20 -->
+<!-- build: 2026-12-21 -->
 <html lang="ko" data-wide>
 <head>
   <meta charset="utf-8">
@@ -184,6 +184,9 @@
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
     <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></symbol>
+    <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+    <symbol id="i-volume-on" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
   </svg>
 
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -309,27 +312,35 @@
           </div>
 
           <div class="hero-visual">
-            <div class="hero-collage" role="group" aria-label="대한공조냉동 현장 시공 사진">
-              <figure class="hero-photo hero-photo-main">
-                <img src="./images/samsung-1way-10.jpg" alt="천장에 매립된 삼성 무풍 1WAY 천장형 시스템에어컨 패널 클로즈업" width="960" height="1280" loading="eager" decoding="async">
-                <figcaption><span>신축 시스템에어컨</span><strong>18평 1대 · 6평 2대</strong></figcaption>
-              </figure>
-              <figure class="hero-photo">
-                <img src="./images/coldstorage-roof-01.jpg" alt="실외 우레탄 판넬 냉동창고 상부에 설치된 푸른 테두리의 보호 지붕과 옆면 실외기·냉매 배관" width="960" height="1280" loading="eager" decoding="async">
-                <figcaption><span>실외 냉동창고</span><strong>지붕·배관 시공</strong></figcaption>
-              </figure>
-              <figure class="hero-photo">
-                <img src="./images/nawocon-ac-02.jpg" alt="대형 솥이 놓인 조리 공간 바닥에 설치된 나우이엘 이동식 에어컨 NEC-4000T 본체와 3구 토출 덕트, 본체 옆 7L 물통, 26℃로 표시된 조작부" width="960" height="1280" loading="eager" decoding="async">
-                <figcaption><span>주방·작업장</span><strong>이동식 에어컨 NEC-4000T</strong></figcaption>
-              </figure>
-            </div>
-            <div class="hero-proof">
-              <strong class="hero-proof-num">18<span>+</span></strong>
-              <span class="hero-proof-text">
-                <strong>누적 시공 사례</strong>
-                <small>대표 직접 시공 · 사진 기록</small>
-              </span>
-            </div>
+            <figure class="hero-shorts" id="hero-shorts">
+              <div class="hero-shorts-stage">
+                <div class="hero-shorts-frame">
+                  <video
+                    id="hero-shorts-video"
+                    class="hero-shorts-video"
+                    src="./videos/daehanhvac_all_shorts.mp4"
+                    poster="./videos/daehanhvac_all_shorts_poster.jpg"
+                    width="720" height="1280"
+                    autoplay muted playsinline loop controls
+                    preload="metadata"
+                    aria-label="대한공조냉동 종합 홍보 영상 58초 — 에어컨 가스 누설 탐지 현장, 나우이엘 제습기·이동식 에어컨·전기온풍기, 냉동창고·시스템에어컨 시공 사례">
+                    이 브라우저에서는 동영상을 재생할 수 없습니다.
+                  </video>
+                  <button type="button" class="hero-shorts-play" id="hero-shorts-play" aria-label="홍보 영상 재생">
+                    <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+                  </button>
+                </div>
+                <button type="button" class="hero-shorts-sound" id="hero-shorts-sound" aria-pressed="false" aria-label="홍보 영상 소리 켜기">
+                  <svg class="icon hero-sound-off" aria-hidden="true"><use href="#i-volume-off"/></svg>
+                  <svg class="icon hero-sound-on" aria-hidden="true"><use href="#i-volume-on"/></svg>
+                  <span class="hero-shorts-sound-text">소리 켜기</span>
+                </button>
+              </div>
+              <figcaption class="hero-shorts-caption">
+                <span class="hero-shorts-chip">종합 홍보 영상</span>
+                <span class="hero-shorts-meta">58초 · 소리 켜고 보세요</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
 
